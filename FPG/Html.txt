@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kerala Seasonal Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Hero Header -->
+    <header class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <span class="hero-tag">Kerala · India</span>
+            <h1>Seasonal Harvest Guide</h1>
+            <p>Discover fresh fruits &amp; vegetables by district, season, and type</p>
+        </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <section class="filter-bar">
+        <div class="filter-inner">
+            <div class="filter-group">
+                <label for="district">District</label>
+                <select id="district">
+                    <option value="all">All Districts</option>
+                    <option>Thiruvananthapuram</option>
+                    <option>Kollam</option>
+                    <option>Pathanamthitta</option>
+                    <option>Alappuzha</option>
+                    <option>Kottayam</option>
+                    <option>Idukki</option>
+                    <option>Ernakulam</option>
+                    <option>Thrissur</option>
+                    <option>Palakkad</option>
+                    <option>Malappuram</option>
+                    <option>Kozhikode</option>
+                    <option>Wayanad</option>
+                    <option>Kannur</option>
+                    <option>Kasaragod</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="season">Season</label>
+                <select id="season">
+                    <option value="all">All Seasons</option>
+                    <option>Summer (March–May)</option>
+                    <option>Monsoon (June–September)</option>
+                    <option>Post-Monsoon (October–November)</option>
+                    <option>Winter (December–February)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="type">Type</label>
+                <select id="type">
+                    <option value="all">All Types</option>
+                    <option>Fruit</option>
+                    <option>Vegetable</option>
+                </select>
+            </div>
+            <button class="search-btn" onclick="applyFilters()">
+                <span>Search</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+            </button>
+            <button class="reset-btn" onclick="resetFilters()">Reset</button>
+        </div>
+    </section>
+
+    <!-- Results Info -->
+    <div class="results-bar">
+        <span id="results-count">Showing all items</span>
+    </div>
+
+    <!-- Cards Grid -->
+    <main class="cards-grid" id="cards-grid"></main>
+
+    <!-- No Results -->
+    <div class="no-results" id="no-results" style="display:none">
+        <div class="no-results-icon">🌿</div>
+        <p>No produce found for the selected filters.</p>
+        <button onclick="resetFilters()">Clear filters</button>
+    </div>
+
+    <!-- Popup Modal -->
+    <div class="popup-overlay" id="popup-overlay" onclick="closePopup()">
+        <div class="popup" id="popup" onclick="event.stopPropagation()">
+            <button class="popup-close" onclick="closePopup()">✕</button>
+            <div class="popup-emoji" id="popup-emoji"></div>
+            <div class="popup-body">
+                <div class="popup-meta" id="popup-meta"></div>
+                <h2 id="popup-name"></h2>
+                <p class="popup-desc" id="popup-desc"></p>
+                <div class="popup-details" id="popup-details"></div>
+                <div class="nutrition-section">
+                    <h4>Nutritional Benefits</h4>
+                    <div class="nutrition-tags" id="popup-nutrition"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Kerala Seasonal Harvest Guide &nbsp;·&nbsp; Promoting local &amp; seasonal eating</p>
+    </footer>
+
+    <script src="interactive.js"></script>
+</body>
+
+</html>

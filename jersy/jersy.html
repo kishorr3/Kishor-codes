@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOLCA — Premium Football Jerseys</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="jersy.css">
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">VOLCA</a>
+    <ul class="nav-links">
+      <li><a href="#shop">Collection</a></li>
+      <li><a href="#customize">Customize</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="nav-cart" onclick="toggleCart()">
+      Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-number">10</div>
+    <div class="hero-eyebrow">New Season 2025 — Arrived</div>
+    <h1 class="hero-title">Wear the<br><span>Legend.</span></h1>
+    <p class="hero-sub">Premium football jerseys from the world's greatest clubs and nations.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+        <span>Shop Collection</span>
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('customize').scrollIntoView({behavior:'smooth'})">
+        Customize yours →
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Clubs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">32</div>
+        <div class="stat-label">Nations</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Authentic</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">The Collection</div>
+        <div class="section-title">All Jerseys</div>
+      </div>
+      <div class="product-count" id="productCount"></div>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group" id="leagueFilters"></div>
+      <div class="filter-divider"></div>
+      <div class="filter-group" id="typeFilters"></div>
+      <div class="price-filter">
+        <span>SORT</span>
+        <select id="priceSort" onchange="applyFilters()">
+          <option value="default">Featured</option>
+          <option value="low">Price: Low → High</option>
+          <option value="high">Price: High → Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- CUSTOMIZER -->
+  <section id="customize" class="customize-section">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Make it yours</div>
+        <div class="section-title">Customizer</div>
+      </div>
+    </div>
+
+    <div class="customizer">
+      <div class="customizer-grid">
+        <div class="customizer-preview">
+          <div class="preview-jersey" id="previewJersey">
+            <svg id="customSvg" viewBox="0 0 200 230">
+              <defs>
+                <linearGradient id="jerseyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1a1a2e" id="gradStart" />
+                  <stop offset="100%" stop-color="#16213e" id="gradEnd" />
+                </linearGradient>
+              </defs>
+              <path d="M55 40 L15 80 L35 90 L35 200 L165 200 L165 90 L185 80 L145 40 L125 55 Q100 65 75 55 Z"
+                fill="url(#jerseyGrad)" id="jerseyBody" />
+              <path d="M75 55 Q100 75 125 55" stroke="#c9a84c" stroke-width="3" fill="none" opacity="0.6" />
+              <path d="M15 80 L35 90" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+              <path d="M185 80 L165 90" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+              <rect x="35" y="100" width="130" height="8" fill="rgba(201,168,76,0.2)" id="jerseyStripe" />
+            </svg>
+            <div class="preview-name" id="previewNameText">YOUR NAME</div>
+            <div class="preview-number" id="previewNumText">10</div>
+          </div>
+        </div>
+
+        <div class="custom-form">
+          <div class="form-group">
+            <label class="form-label">Player Name</label>
+            <input type="text" class="form-input" placeholder="Enter name..." maxlength="16" id="customName"
+              oninput="updatePreview()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Squad Number</label>
+            <input type="number" class="form-input" placeholder="e.g. 10" min="1" max="99" id="customNumber"
+              oninput="updatePreview()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Jersey Colour</label>
+            <div class="color-selector" id="colorSelector"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Select Size</label>
+            <div class="size-selector" id="customSizes"></div>
+          </div>
+          <div class="custom-price-row">
+            <span class="custom-price-label">Custom Jersey Price</span>
+            <span class="custom-price-val">€ 89.99</span>
+          </div>
+          <button class="btn-primary btn-full" onclick="addCustomToCart()">
+            <span>Add Custom Jersey to Cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">VOLCA</div>
+        <p class="footer-brand-desc">Premium football jerseys for those who live the game. Authentic kits from the
+          world's elite clubs and national teams.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#">Club Jerseys</a></li>
+          <li><a href="#">National Teams</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Volca</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Volca — All rights reserved</span>
+      <span class="footer-copy">Premium Football Jerseys</span>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <div class="cart-title">Your Cart</div>
+      <button class="cart-close" onclick="toggleCart()">✕ Close</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-val" id="cartTotal">€ 0</span>
+      </div>
+      <button class="cart-checkout" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="jersy.js"></script>
+</body>
+
+</html>
